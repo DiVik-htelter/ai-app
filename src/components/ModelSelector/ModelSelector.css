@@ -1,0 +1,48 @@
+.model-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background-color: #f0f8ff; /* Светло-голубой фон */
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.model-selector label {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.model-selector select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 14px;
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.model-selector select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.model-selector select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.loading-indicator {
+  font-size: 14px;
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.error-message {
+  font-size: 14px;
+  color: #e74c3c;
+  font-weight: 500;
+}

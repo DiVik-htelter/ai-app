@@ -1,0 +1,39 @@
+/* Стили для страниц авторизации */
+.auth-page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 100%);
+    padding: 20px;
+}
+
+.auth-page-logo {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.auth-page-logo h1 {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #0984e3;
+}
+
+.auth-page-logo p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 600px) {
+    .auth-page-logo h1 {
+        font-size: 30px;
+    }
+    
+    .auth-page-logo p {
+        font-size: 14px;
+    }
+}

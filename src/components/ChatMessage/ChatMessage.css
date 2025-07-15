@@ -1,0 +1,64 @@
+.chat-message {
+  display: flex;
+  margin: 10px 0;
+  max-width: 80%;
+}
+
+.chat-message.user {
+  margin-left: auto;
+}
+
+.chat-message.ai {
+  margin-right: auto;
+}
+
+.message-content {
+  padding: 12px 16px;
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.chat-message.user .message-content {
+  background-color: #e1f5fe;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message.ai .message-content {
+  background-color: #f0f8ff;
+  border-bottom-left-radius: 4px;
+}
+
+/* Стили для сообщений об ошибках */
+.chat-message.ai.error .message-content {
+  background-color: #fff0f0;
+  border-left: 3px solid #e74c3c;
+}
+
+.message-sender {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #4a90e2;
+}
+
+.chat-message.ai.error .message-sender {
+  color: #e74c3c;
+}
+
+.message-text {
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.message-text.error-message {
+  color: #e74c3c;
+}
+
+.message-timestamp {
+  font-size: 12px;
+  color: #8899a6;
+  margin-top: 4px;
+  text-align: right;
+}

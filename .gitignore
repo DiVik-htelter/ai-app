@@ -1,0 +1,4 @@
+bd.sqlite3
+# Logs
+logs
+*.log

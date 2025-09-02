@@ -322,10 +322,23 @@ export const apiRequest = async (url, options = {}) => {
             }
         }
         
-        const data = await response.json();
+        // Проверяем тип контента перед парсингом
+        const contentType = response.headers.get('content-type');
+        let data;
+        
+        if (contentType && contentType.includes('application/json')) {
+            data = await response.json();
+        } else {
+            // Если не JSON, получаем текст (например, HTML страницу с ошибкой)
+            const textData = await response.text();
+            data = { detail: `Сервер вернул неожиданный тип контента: ${response.status} ${response.statusText}` };
+            
+            // Логируем полученный HTML для отладки
+            logError(`Получен HTML вместо JSON. Status: ${response.status}`, textData.substring(0, 200));
+        }
         
         if (!response.ok) {
-            throw new Error(data.detail || 'Ошибка API запроса');
+            throw new Error(data.detail || `HTTP ${response.status}: ${response.statusText}`);
         }
         
         return { success: true, data };
